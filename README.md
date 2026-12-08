@@ -1,5 +1,8 @@
 # logslim
 
+[![CI](https://github.com/rfc1180/logslim/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/logslim/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Zero-dependency Python CLI to compress noisy build logs, test failures, JSON logs, and stack traces into compact, LLM-ready error summaries.
 
 Designed for **AI coding agents** and developers who want to pipe verbose logs into an LLM without burning 80–95% of the context window on ANSI codes, repeated retries, timestamps, and `node_modules`/`site-packages` stack frames.
@@ -16,6 +19,10 @@ Designed for **AI coding agents** and developers who want to pipe verbose logs i
 ## Install
 
 ```bash
+# Try instantly without installing (requires uv)
+uvx --from git+https://github.com/rfc1180/logslim.git logslim --help
+
+# Or install permanently
 pip install git+https://github.com/rfc1180/logslim.git@v0.1.0
 ```
 
@@ -56,6 +63,11 @@ cat server.log | logslim --stats
 | `--no-collapse-vendor` | Keep `node_modules` / `site-packages` stack frames |
 | `--json` | Emit structured JSON with token-savings stats |
 | `--stats` | Print line & estimated token reduction to `stderr` |
+
+## Related
+
+- [json2slim](https://github.com/rfc1180/json2slim) — compress huge nested JSON payloads for LLM context windows
+- [tokencut](https://github.com/rfc1180/tokencut) — codebase LLM token-weight & context budget profiler
 
 ## License
 
