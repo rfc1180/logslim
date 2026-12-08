@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logslim"
+version = "0.1.0"
+description = "Zero-dependency CLI to compress verbose logs and stack traces into compact, LLM-ready error summaries"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = ["logs", "llm", "ai-agents", "cli", "debugging", "stacktrace", "tokens"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+logslim = "logslim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
